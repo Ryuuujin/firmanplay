@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAPSSTATION CIKARUY</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<style>
+:root{--ease:cubic-bezier(.22,1,.36,1);--bg:#05060f;--panel:rgba(18,20,48,.55);--line:rgba(160,170,255,.16);--tx:#eef0ff;--mut:#8f95c4;--cy:#5ee7ff;--vi:#8b6cff;--star:#ffe9b8;--ok:#4ade80;--bad:#ff6b8a;--warn:#fbbf24;--r:18px}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,#231a5c 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#0b2a4a 0%,transparent 55%),var(--bg);color:var(--tx);overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.app{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:28px 24px 120px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;background:#0a0f24;box-shadow:0 0 0 1px rgba(94,231,255,.35),0 0 32px rgba(94,231,255,.35)}
+.logo img{display:block;width:100%;height:100%;object-fit:cover}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:.85rem;font-weight:300}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{padding:10px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);min-width:104px}
+.stat b{display:block;font-size:1.35rem;font-weight:600}
+.stat span{font-size:.75rem;color:var(--mut)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px;padding:12px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.bar input[type=search]{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.chips{display:flex;gap:6px}
+.chip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:.85rem;transition:.2s}
+.chip.on{background:linear-gradient(135deg,var(--vi),#4f7cff);color:#fff;border-color:transparent}
+.btn{padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:.88rem;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:rgba(255,255,255,.13)}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:linear-gradient(135deg,var(--vi),var(--cy));color:#06081a;font-weight:600;border:0;box-shadow:0 6px 24px rgba(94,231,255,.25)}
+.btn.on{color:#06210f;background:var(--ok);border:0;font-weight:600}
+.btn.off{color:#2a0610;background:var(--bad);border:0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{position:relative;padding:18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:rgba(94,231,255,.4);box-shadow:0 12px 40px rgba(60,80,255,.18);transform:translateY(-2px)}
+.card.sel{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 12px 40px rgba(94,231,255,.2)}
+.card .top{display:flex;align-items:flex-start;gap:12px}
+.card input[type=checkbox]{appearance:none;width:20px;height:20px;border-radius:7px;border:1.5px solid var(--mut);margin-top:3px;cursor:pointer;display:grid;place-items:center;flex:none;transition:.2s}
+.card input[type=checkbox]:checked{background:var(--cy);border-color:var(--cy)}
+.card input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid #06081a;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.name{font-weight:600;font-size:1.02rem}
+.ip{color:var(--mut);font-size:.78rem;font-weight:300}
+.state{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.online .dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.unauthorized .dot{background:var(--warn);box-shadow:0 0 10px var(--warn)}
+.screen{margin:16px 0 14px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:.82rem;color:var(--mut);background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);position:relative;overflow:hidden}
+.screen.awake{color:var(--cy);background:linear-gradient(135deg,rgba(94,231,255,.16),rgba(139,108,255,.14))}
+.screen.mir::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);animation:sweep 2.4s linear infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+.acts .btn{padding:9px 4px;font-size:.8rem;text-align:center}
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--mut)}
+.empty h2{color:var(--tx);font-size:1.2rem;margin-bottom:8px}
+.dock{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:calc(100% - 24px);padding:12px 14px;border-radius:20px;background:rgba(14,16,40,.85);border:1px solid var(--line);backdrop-filter:blur(20px);box-shadow:0 20px 60px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.dock.show{transform:translate(-50%,0)}
+.dock .cnt{padding:0 10px;font-size:.88rem;color:var(--cy);font-weight:600}
+select{padding:10px 12px;border-radius:12px;background:#12143a;border:1px solid var(--line)}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(3,4,12,.65);backdrop-filter:blur(8px);padding:16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s var(--ease),visibility 0s .3s}
+.modal.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s var(--ease)}
+@keyframes fade{from{opacity:0}}
+.sheet{width:min(460px,100%);max-height:92vh;overflow:auto;padding:24px;border-radius:24px;background:rgba(16,18,46,.95);border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.6);transform:translateY(18px) scale(.95);opacity:0;transition:transform .45s var(--ease),opacity .3s}
+.modal.show .sheet{transform:none;opacity:1}
+@keyframes pop{from{transform:scale(.94) translateY(10px);opacity:0}}
+.sheet h2{font-size:1.15rem;margin-bottom:4px}
+.sheet .sub{margin-bottom:16px}
+.sheet label{display:block;font-size:.8rem;color:var(--mut);margin:12px 0 6px}
+.sheet input,.sheet textarea{width:100%;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.sheet textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:10px;margin-top:18px;justify-content:flex-end}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:8px;justify-content:center;margin:14px 0}
+.pad .btn{border-radius:18px;font-size:1.1rem;padding:0}
+.pad .ok{border-radius:50%;background:linear-gradient(135deg,var(--vi),var(--cy));color:#06081a;font-weight:700;border:0}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.keys .btn{padding:10px 4px;font-size:.8rem}
+.sec{font-size:.8rem;color:var(--mut);margin:16px 0 8px}
+.apps{display:flex;gap:8px;flex-wrap:wrap}
+.send{display:flex;gap:8px}
+.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-140%);z-index:20;padding:12px 20px;border-radius:14px;background:rgba(14,16,40,.95);border:1px solid var(--line);font-size:.88rem;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.toast.show{transform:translate(-50%,0)}
+.ctx{position:fixed;z-index:30;display:none;min-width:230px;padding:6px;border-radius:16px;background:rgba(14,16,40,.96);border:1px solid var(--line);backdrop-filter:blur(20px);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(94,231,255,.08)}
+.ctx.show{display:block;animation:pop .18s cubic-bezier(.2,.9,.3,1.2);transform-origin:top left}
+.ctx .ch{padding:8px 12px 6px;font-size:.78rem;color:var(--mut);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctx hr{border:0;border-top:1px solid var(--line);margin:5px 6px}
+.ctx button{display:flex;width:100%;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:.86rem;text-align:left;transition:background .15s}
+.ctx button:hover,.ctx button:focus-visible{background:rgba(139,108,255,.25);outline:0}
+.ctx button.ok{color:var(--ok)}.ctx button.bad{color:var(--bad)}
+.ctx button i{font-style:normal;width:18px;text-align:center;opacity:.9}
+.ctx .sw{position:relative}
+.ctx .hs b{margin-left:auto;opacity:.55;font-weight:400}
+.ctx .sm{display:none;position:absolute;left:calc(100% - 4px);top:-7px;min-width:210px;padding:6px;border-radius:16px;background:rgba(14,16,40,.97);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.ctx .sw:hover>.sm,.ctx .sw.open>.sm{display:block;animation:pop .14s ease-out}
+.ctx .sw.flip>.sm{left:auto;right:calc(100% - 4px)}
+.ctx .sw:hover>.hs,.ctx .sw.open>.hs{background:rgba(139,108,255,.25)}
+#sky{transition:transform .9s var(--ease);will-change:transform}
+.seg{position:relative;display:inline-flex;max-width:100%;overflow-x:auto;padding:5px;margin-bottom:16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);scrollbar-width:none}
+.seg .pill{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:linear-gradient(135deg,var(--vi),#4f7cff);box-shadow:0 6px 20px rgba(110,100,255,.35);transition:transform .5s var(--ease),width .5s var(--ease)}
+.seg button{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;font-size:.88rem;color:var(--mut);white-space:nowrap;transition:color .3s}
+.seg button.on{color:#fff}.seg button small{opacity:.7;font-size:.74rem}
+.gdot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.gsec{margin-bottom:22px;border-radius:24px;animation:gin .5s var(--ease) both;transition:box-shadow .35s var(--ease),background .35s}
+@keyframes gin{from{opacity:0;transform:translateY(10px)}}
+.gsec.over{background:rgba(255,255,255,.04);box-shadow:0 0 0 2px var(--gc),0 0 44px -8px var(--gc)}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;padding:0 12px}
+.gt{display:flex;align-items:center;gap:12px;padding:6px 10px;margin-left:-10px;border-radius:12px;transition:background .25s}
+.gt:hover{background:rgba(255,255,255,.06)}
+.chev{width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translate(-2px,-2px);transition:transform .45s var(--ease)}
+.gsec.closed .chev{transform:rotate(-45deg)}
+.gn{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+.gn::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gc);box-shadow:0 0 14px var(--gc)}
+.gcount{font-size:.8rem;color:var(--mut);font-weight:300}
+.ga{display:flex;gap:8px}.ga .btn{padding:7px 12px;font-size:.8rem}
+.gw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--ease)}
+.gsec.closed .gw{grid-template-rows:0fr}
+.gi{overflow:hidden;min-height:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:8px}
+.gempty{margin:8px;padding:26px;text-align:center;font-size:.88rem;color:var(--mut);border:1px dashed var(--line);border-radius:var(--r)}
+.gempty:empty{display:none}
+.card{transition:border-color .3s var(--ease),box-shadow .35s var(--ease),transform .4s var(--ease),opacity .3s}
+.card>*{position:relative;z-index:1}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card::after{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gc),transparent);opacity:.75}
+.card.in{animation:cin .6s var(--ease) both;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes cin{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.card.pop{animation:cpop .55s var(--ease)}
+@keyframes cpop{40%{transform:scale(1.04);box-shadow:0 0 0 2px var(--gc),0 0 30px var(--gc)}}
+.card.drag{opacity:.4;transform:scale(.97)}
+.dot{transition:background .4s,box-shadow .4s}
+.screen{transition:color .4s,background .5s,border-color .4s}
+.btn{transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.95)}
+.sk{height:176px;border-radius:var(--r);background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 70%);background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(max-width:600px){.app{padding:18px 14px 140px}.stat{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Penyempurnaan kehalusan ===== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);color-scheme:dark}
+html{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:rgba(139,108,255,.45) transparent;-webkit-tap-highlight-color:transparent}
+html.lock{overflow:hidden}
+::selection{background:rgba(94,231,255,.28)}
+.btn,.chip,.seg button,.gt,.ctx button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.sheet{overscroll-behavior:contain}
+
+/* tombol: umpan balik sentuhan, status proses, konfirmasi */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 90px at var(--rx,50%) var(--ry,50%),rgba(255,255,255,.34),transparent 70%);opacity:0;transform:scale(.7);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.btn.rip::after{opacity:1;transform:scale(1);transition:none}
+.btn.busy{pointer-events:none;opacity:.85}
+.btn.busy::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);background-size:200% 100%;animation:sh 1s linear infinite}
+.btn.tap{animation:tap .45s var(--ease)}
+@keyframes tap{35%{background:rgba(94,231,255,.3);box-shadow:0 0 0 3px rgba(94,231,255,.35)}}
+
+/* filter status: pil geser seperti tab grup */
+.chips{position:relative;gap:2px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.chips .pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:linear-gradient(135deg,var(--vi),#4f7cff);box-shadow:0 6px 20px rgba(110,100,255,.3);transition:transform .5s var(--ease),width .5s var(--ease)}
+.chip{position:relative;z-index:1;padding:7px 14px;border-color:transparent;transition:color .3s var(--ease)}
+.chip.on{background:none;border-color:transparent;color:#fff}
+.chip:not(.on):hover{color:var(--tx)}
+
+/* input & fokus */
+.bar input[type=search],.sheet input,.sheet textarea,select{transition:border-color .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
+.bar input[type=search]:focus,.sheet input:focus,.sheet textarea:focus{outline:0;border-color:rgba(94,231,255,.55);background:rgba(255,255,255,.08);box-shadow:0 0 0 4px rgba(94,231,255,.12)}
+select:focus{outline:0;border-color:rgba(94,231,255,.55);box-shadow:0 0 0 4px rgba(94,231,255,.12)}
+
+/* centang kartu */
+.card input[type=checkbox]:checked{animation:tick .4s var(--spring)}
+@keyframes tick{50%{transform:scale(1.25)}}
+
+/* dock pilihan: muncul/hilang halus, tidak bisa difokus saat tersembunyi */
+.dock{transform:translate(-50%,36px) scale(.96);opacity:0;visibility:hidden;pointer-events:none;transition:transform .5s var(--ease),opacity .3s var(--ease),visibility 0s .5s}
+.dock.show{transform:translate(-50%,0) scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:transform .5s var(--ease),opacity .3s var(--ease)}
+
+/* toast */
+.toast{opacity:0;pointer-events:none;transform:translate(-50%,-14px) scale(.96);transition:transform .45s var(--ease),opacity .3s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* menu klik kanan: buka-tutup halus & tetap terbuka setelah tombol diklik */
+.ctx{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:scale(.94) translateY(-4px);transition:opacity .16s var(--ease),transform .28s var(--ease),visibility 0s .28s}
+.ctx.show{visibility:visible;opacity:1;pointer-events:auto;transform:none;animation:none;transition:opacity .16s var(--ease),transform .28s var(--ease)}
+.ctx .ch{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;max-width:none}
+.ctx .ch span{flex:1;min-width:0;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctx .ch .cx{width:26px;height:26px;padding:0;justify-content:center;flex:none;border-radius:8px;color:var(--mut);font-size:.72rem}
+.ctx button{transition:background .2s var(--ease),transform .2s var(--ease)}
+.ctx button:active{transform:scale(.97)}
+.ctx button.fire{animation:fire .5s var(--ease)}
+@keyframes fire{0%{background:rgba(94,231,255,.38)}100%{background:transparent}}
+.ctx .sm{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(-8px) scale(.97);transform-origin:left top;transition:opacity .15s var(--ease) .1s,transform .25s var(--ease) .1s,visibility 0s .25s}
+.ctx .sw.flip>.sm{transform:translateX(8px) scale(.97);transform-origin:right top}
+.ctx .sw:hover>.sm,.ctx .sw.open>.sm{visibility:visible;opacity:1;pointer-events:auto;transform:none;animation:none;transition:opacity .18s var(--ease),transform .3s var(--ease),visibility 0s}
+
+/* tombol Nyalakan / Matikan: selaras dengan warna tema (cyan & ungu) */
+.btn.on{background:linear-gradient(135deg,var(--cy),#4f7cff);color:#06081a;border:0;font-weight:600;box-shadow:0 6px 20px rgba(94,231,255,.22)}
+.btn.off{background:rgba(139,108,255,.16);color:#cfc4ff;border:1px solid rgba(139,108,255,.5);font-weight:600;box-shadow:none}
+.btn.on:hover{box-shadow:0 8px 26px rgba(94,231,255,.35)}
+.btn.off:hover{background:rgba(139,108,255,.28);border-color:rgba(139,108,255,.75)}
+.ctx button.tvon{color:var(--cy)}
+.ctx button.tvoff{color:#b9a8ff}
+
+/* HDMI 1 + deteksi sinyal */
+.hdmi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.hdmi .btn{padding:9px 4px;font-size:.8rem;text-align:center}
+.sig{display:flex;align-items:center;gap:8px;min-height:20px;margin-top:10px;font-size:.78rem;color:var(--mut)}
+.sig:empty{display:none}
+.sig::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;opacity:.8}
+.sig.ok{color:var(--ok)}.sig.ok::before{box-shadow:0 0 10px var(--ok)}
+.sig.none{color:var(--warn)}.sig.none::before{box-shadow:0 0 10px var(--warn)}
+.sig.chk::before{animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2}}
+#rSig{margin:0 0 12px;justify-content:center}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo"><img src="logo.png" alt="Logo RAPSSTATION" width="52" height="52"></div>
+      <div><h1>RAPSSTATION CIKARUY</h1></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sOn">0</b><span>TV online</span></div>
+      <div class="stat"><b id="sAwake">0</b><span>Layar menyala</span></div>
+      <div class="stat"><b id="sMir">0</b><span>Sedang mirror</span></div>
+    </div>
+  </header>
+
+  <nav class="seg" id="seg" aria-label="Grup TV"><span class="pill"></span></nav>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="Cari nama atau IP TV">
+    <div class="chips" id="chips"><span class="pill"></span>
+      <button class="chip on" data-f="all">Semua</button>
+      <button class="chip" data-f="online">Online</button>
+      <button class="chip" data-f="offline">Offline</button>
+    </div>
+    <button class="btn" id="selAll">Pilih semua</button>
+    <button class="btn pri" id="add">Tambah TV</button>
+  </div>
+
+  <div id="grid"><div class="cards"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
+</div>
+
+<div class="dock" id="dock">
+  <span class="cnt" id="cnt">0 dipilih</span>
+  <button class="btn on" data-b="on">Nyalakan</button>
+  <button class="btn off" data-b="off">Matikan</button>
+  <button class="btn" data-b="vol+">Volume +</button>
+  <button class="btn" data-b="vol-">Volume −</button>
+  <button class="btn" data-b="mute">Bisukan</button>
+  <button class="btn" data-b="home">Home</button>
+  <button class="btn" data-b="hdmi">HDMI 1</button>
+  <button class="btn" data-b="sig">Cek sinyal</button>
+  <button class="btn" data-b="connect">Hubungkan</button>
+  <select id="moveGroup" aria-label="Pindah ke grup"><option value="">Pindah ke grup…</option></select>
+  <select id="bulkPreset" aria-label="Preset mirror"></select>
+  <button class="btn pri" data-b="mirror">Mirror</button>
+  <button class="btn" data-b="clear">Batal</button>
+</div>
+
+<div class="modal" id="mAdd"><div class="sheet">
+  <h2>Tambah TV</h2>
+  <div class="sub">Satu baris satu TV. Format: Nama,IP atau cukup IP. Port bawaan 5555.</div>
+  <label for="addGroup">Masukkan ke grup</label>
+  <select id="addGroup" style="width:100%"></select>
+  <label for="bulk">Daftar TV</label>
+  <textarea id="bulk" placeholder="Ruang Tamu,192.168.1.21&#10;192.168.1.22&#10;Kamar 3,192.168.1.23:5555"></textarea>
+  <div class="row"><button class="btn" data-close>Tutup</button><button class="btn pri" id="saveAdd">Simpan TV</button></div>
+</div></div>
+
+<div class="modal" id="mRem"><div class="sheet">
+  <h2 id="rName">Remote</h2><div class="sub" id="rIp"></div>
+  <div class="pad">
+    <span></span><button class="btn" data-k="KEYCODE_DPAD_UP" aria-label="Atas">▲</button><span></span>
+    <button class="btn" data-k="KEYCODE_DPAD_LEFT" aria-label="Kiri">◀</button><button class="btn ok" data-k="KEYCODE_DPAD_CENTER">OK</button><button class="btn" data-k="KEYCODE_DPAD_RIGHT" aria-label="Kanan">▶</button>
+    <span></span><button class="btn" data-k="KEYCODE_DPAD_DOWN" aria-label="Bawah">▼</button><span></span>
+  </div>
+  <div class="keys">
+    <button class="btn" data-k="KEYCODE_BACK">Kembali</button><button class="btn" data-k="KEYCODE_HOME">Home</button>
+    <button class="btn" data-k="KEYCODE_MENU">Menu</button><button class="btn" data-k="KEYCODE_SETTINGS">Setelan</button>
+    <button class="btn" data-k="KEYCODE_VOLUME_DOWN">Vol −</button><button class="btn" data-k="KEYCODE_VOLUME_UP">Vol +</button>
+    <button class="btn" data-k="KEYCODE_VOLUME_MUTE">Bisu</button><button class="btn" data-k="KEYCODE_MEDIA_PLAY_PAUSE">Putar/Jeda</button>
+    <button class="btn" data-k="KEYCODE_MEDIA_REWIND">Mundur</button><button class="btn" data-k="KEYCODE_MEDIA_FAST_FORWARD">Maju</button>
+    <button class="btn on" data-a="on">Nyala</button><button class="btn off" data-a="off">Mati</button>
+  </div>
+  <div class="sec">Input HDMI</div>
+  <div class="sig" id="rSig" aria-live="polite"></div>
+  <div class="send"><button class="btn pri" style="flex:1" data-h="switch">Pindah ke HDMI 1</button><button class="btn" style="flex:1" data-h="sig">Deteksi sinyal</button></div>
+  <div class="sec">Buka aplikasi</div>
+  <div class="apps">
+    <button class="btn" data-p="com.google.android.youtube.tv">YouTube TV</button>
+    <button class="btn" data-p="com.google.android.youtube">YouTube</button>
+    <button class="btn" data-p="com.netflix.ninja">Netflix</button>
+    <button class="btn" data-p="com.android.vending">Play Store</button>
+  </div>
+  <div class="sec">Ketik teks ke TV</div>
+  <div class="send"><input id="txt" placeholder="Teks pencarian" maxlength="100"><button class="btn" id="sendTxt">Kirim</button></div>
+  <div class="sec">Mirror layar (scrcpy)</div>
+  <div class="send"><select id="rPreset" style="flex:1" aria-label="Preset mirror"></select><button class="btn pri" id="rMir">Mulai</button><button class="btn" id="rStop">Stop</button></div>
+  <div class="row"><button class="btn" id="rReboot">Restart TV</button><button class="btn" id="rDel">Hapus TV</button><button class="btn" data-close>Tutup</button></div>
+</div></div>
+<div class="ctx" id="ctx" role="menu"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PRESETS={performance:'Performa (1024p · 30 fps)',ultralight:'Super ringan (800p · 24 fps)',balanced:'Seimbang (1280p · 60 fps)',quality:'Kualitas (1080p · 60 fps)'};
+const state={devices:[],status:{},sel:new Set(),filter:'all',q:'',cur:null,sig:{}};
+const api=(u,m='GET',b)=>fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}).then(r=>r.json());
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)};
+$$('#bulkPreset,#rPreset').forEach(s=>s.innerHTML=Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LBL={online:'Online',offline:'Offline',unauthorized:'Belum diizinkan',disconnected:'Terputus'};
+
+const GROUPS=[{id:'regular',name:'Regular',c:'#5ee7ff'},{id:'regularplus',name:'Regular+',c:'#8b6cff'},{id:'vvip',name:'VVIP',c:'#ffd479'}];
+const GN=Object.fromEntries(GROUPS.map(g=>[g.id,g]));
+const gOf=d=>GN[d.group]?d.group:'regular';
+LBL.checking='Memeriksa…';
+state.gf='all';
+let collapsed={};try{collapsed=JSON.parse(localStorage.getItem('otc-collapsed')||'{}')}catch{}
+$('#addGroup').innerHTML=GROUPS.map(g=>`<option value="${g.id}">${g.name}</option>`).join('');
+$('#moveGroup').innerHTML+=GROUPS.map(g=>`<option value="${g.id}">${g.name}</option>`).join('');
+const secEls={},cardEls=new Map(),popIds=new Set();let built=false;
+
+function setNum(el,v){
+  const from=+el.dataset.v||0;el.dataset.v=v;if(from===v){el.textContent=v;return}
+  const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/450);el.textContent=Math.round(from+(v-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);
+}
+function build(){
+  const g=$('#grid');g.innerHTML='';
+  GROUPS.forEach(G=>{
+    const s=document.createElement('section');s.className='gsec'+(collapsed[G.id]?' closed':'');s.dataset.g=G.id;s.style.setProperty('--gc',G.c);
+    s.innerHTML=`<header class="gh"><button class="gt" aria-expanded="${!collapsed[G.id]}"><span class="chev"></span><span class="gn">${G.name}</span><span class="gcount"></span></button><div class="ga"><button class="btn" data-ga="select">Pilih grup</button><button class="btn on" data-ga="on">Nyalakan</button><button class="btn off" data-ga="off">Matikan</button></div></header><div class="gw"><div class="gi"><div class="cards"></div><div class="gempty"></div></div></div>`;
+    g.appendChild(s);
+    secEls[G.id]={el:s,cards:s.querySelector('.cards'),count:s.querySelector('.gcount'),empty:s.querySelector('.gempty'),sel:s.querySelector('[data-ga=select]')};
+  });
+  $('#seg').innerHTML='<span class="pill"></span>'+[{id:'all',name:'Semua grup'},...GROUPS].map(G=>`<button data-g="${G.id}">${G.c?`<i class="gdot" style="background:${G.c};color:${G.c}"></i>`:''}${G.name}<small></small></button>`).join('');
+  built=true;
+}
+function movePill(instant){
+  [$('#seg'),$('#chips')].forEach(box=>{
+    const on=box.querySelector('button.on'),p=box.querySelector('.pill');if(!on||!p)return;
+    if(instant)p.style.transition='none';
+    p.style.width=on.offsetWidth+'px';p.style.transform=`translateX(${on.offsetLeft}px)`;
+    if(instant){void p.offsetWidth;p.style.transition=''}
+  });
+}
+/* animasi perpindahan kartu (FLIP) saat filter, cari, atau pindah grup */
+function snap(){const m=new Map();for(const[id,el]of cardEls)if(el.isConnected){const r=el.getBoundingClientRect();if(r.width)m.set(id,r)}return m}
+function flip(first){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(const[id,a]of first){
+    const el=cardEls.get(id);if(!el||!el.isConnected)continue;
+    const b=el.getBoundingClientRect();if(!b.width)continue;
+    const dx=a.left-b.left,dy=a.top-b.top;
+    if(Math.abs(dx)<2&&Math.abs(dy)<2)continue;
+    el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'});
+  }
+}
+function makeCard(d){
+  const el=document.createElement('article');el.className='card';el.dataset.id=d.id;el.draggable=true;
+  el.innerHTML=`<div class="top"><input type="checkbox"><div><div class="name"></div><div class="ip"></div></div><div class="state"><span class="dot"></span><span class="st"></span></div></div><div class="screen"></div><div class="acts"><button class="btn on" data-a="on">Nyala</button><button class="btn off" data-a="off">Mati</button><button class="btn" data-a="remote">Remote</button><button class="btn" data-a="mirror">Mirror</button></div><div class="hdmi"><button class="btn" data-a="hdmi">HDMI 1</button><button class="btn" data-a="sig">Deteksi sinyal</button></div><div class="sig" aria-live="polite"></div>`;
+  return el;
+}
+function updCard(el,d){
+  const s=state.status[d.id]||{status:'checking'},st=s.status;
+  el.classList.toggle('sel',state.sel.has(d.id));
+  ['online','offline','unauthorized','disconnected','checking'].forEach(c=>el.classList.toggle(c,c===st));
+  const set=(q,t)=>{const n=el.querySelector(q);if(n.textContent!==t)n.textContent=t};
+  set('.name',d.name);set('.ip',`${d.ip}:${d.port}`);set('.st',LBL[st]||st);
+  set('.screen',st==='checking'?'Memeriksa koneksi…':s.mirror?'Mirror aktif':s.awake===true?'Layar menyala':s.awake===false?'Standby':'Tidak terjangkau');
+  const sc=el.querySelector('.screen');sc.classList.toggle('awake',!!s.awake);sc.classList.toggle('mir',!!s.mirror);
+  const cb=el.querySelector('input');cb.checked=state.sel.has(d.id);cb.setAttribute('aria-label','Pilih '+d.name);
+  const sg=state.sig[d.id]||{};el.querySelector('.sig').className='sig '+(sg.cls||'');set('.sig',sg.text||'');
+}
+async function refresh(full){
+  if(full||!built){
+    try{state.devices=await api('/api/devices')}catch{toast('Server tidak terhubung')}
+    if(!built)build();
+    render();
+  }
+  try{(await api('/api/status')).forEach(s=>state.status[s.id]=s)}catch{}
+  render();
+}
+function visible(){
+  const q=state.q.toLowerCase();
+  return state.devices.filter(d=>{
+    const st=(state.status[d.id]||{}).status||'disconnected';
+    if(state.gf!=='all'&&gOf(d)!==state.gf)return false;
+    if(state.filter==='online'&&st!=='online')return false;
+    if(state.filter==='offline'&&st==='online')return false;
+    return !q||d.name.toLowerCase().includes(q)||d.ip.includes(q);
+  });
+}
+function render(){
+  if(!built)return;
+  const first=snap();
+  const all=state.devices,vis=visible(),S=Object.values(state.status);
+  setNum($('#sOn'),S.filter(s=>s.status==='online').length);
+  setNum($('#sAwake'),S.filter(s=>s.awake).length);
+  setNum($('#sMir'),S.filter(s=>s.mirror).length);
+  $$('#seg button').forEach(b=>{const g=b.dataset.g;b.classList.toggle('on',g===state.gf);b.querySelector('small').textContent=g==='all'?all.length:all.filter(d=>gOf(d)===g).length});
+  movePill();
+  for(const[id,el]of cardEls)if(!all.some(d=>d.id===id)){el.remove();cardEls.delete(id)}
+  let n=0;
+  GROUPS.forEach(G=>{
+    const R=secEls[G.id],inG=all.filter(d=>gOf(d)===G.id),list=vis.filter(d=>gOf(d)===G.id);
+    R.el.hidden=!(state.gf==='all'||state.gf===G.id);
+    const on=inG.filter(d=>(state.status[d.id]||{}).status==='online').length;
+    R.count.textContent=inG.length?`${on} dari ${inG.length} online`:'Kosong';
+    const ids=new Set(list.map(d=>d.id));
+    [...R.cards.children].forEach(c=>{if(!ids.has(c.dataset.id))c.remove()});
+    list.forEach((d,i)=>{
+      let el=cardEls.get(d.id);
+      if(!el){el=makeCard(d);cardEls.set(d.id,el);el.classList.add('in');el.style.setProperty('--i',Math.min(n++,14))}
+      if(popIds.has(d.id)){popIds.delete(d.id);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+      el.style.setProperty('--gc',G.c);
+      updCard(el,d);
+      if(R.cards.children[i]!==el)R.cards.insertBefore(el,R.cards.children[i]||null);
+    });
+    R.empty.textContent=list.length?'':inG.length?'Tidak ada TV yang cocok dengan filter.':'Belum ada TV di grup ini. Tarik TV ke sini atau pilih grup saat menambah TV.';
+    R.sel.textContent=list.length&&list.every(d=>state.sel.has(d.id))?'Batal pilih':'Pilih grup';
+  });
+  flip(first);
+  $('#cnt').textContent=state.sel.size+' dipilih';
+  $('#dock').classList.toggle('show',state.sel.size>0);
+}
+async function moveGroup(ids,group){
+  ids=ids.filter(id=>{const d=state.devices.find(x=>x.id===id);return d&&gOf(d)!==group});
+  if(!ids.length)return toast('TV sudah ada di grup itu');
+  ids.forEach(id=>{state.devices.find(x=>x.id===id).group=group;popIds.add(id)});
+  render();
+  const r=await api('/api/groups/assign','POST',{ids,group});
+  toast(r.ok?`${ids.length} TV dipindah ke ${GN[group].name}`:'Gagal memindahkan TV');
+  if(!r.ok)refresh(true);
+}
+let rt;const later=(ms=700)=>{clearTimeout(rt);rt=setTimeout(()=>refresh(),ms)};
+const flash=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c);el.addEventListener('animationend',()=>el.classList.remove(c),{once:true})};
+const busy=(b,p)=>{b.classList.add('busy');return Promise.resolve(p).catch(()=>{}).finally(()=>b.classList.remove('busy'))};
+async function act(id,type,value,quiet){
+  let r;
+  try{r=await api(`/api/devices/${id}/action`,'POST',{type,value})}catch{r={ok:false,out:'Server tidak terhubung'}}
+  if(!(quiet&&r.ok))toast(r.ok?'Perintah terkirim':'Gagal: '+(r.out||'TV tidak merespons'));
+  later();return r;
+}
+/* ---- HDMI 1: pindah input + deteksi sinyal ---- */
+const HDMI_KEY='KEYCODE_TV_INPUT_HDMI_1';
+function setSig(id,cls,text){
+  state.sig[id]={cls,text};
+  const el=cardEls.get(id);
+  if(el){el.querySelector('.sig').className='sig '+cls;el.querySelector('.sig').textContent=text}
+  if(state.cur===id&&$('#mRem').classList.contains('show')){const r=$('#rSig');r.className='sig '+cls;r.textContent=text}
+}
+async function detectSignal(id){
+  setSig(id,'chk','HDMI 1 · mendeteksi…');
+  let r;
+  try{r=await api(`/api/devices/${id}/signal?input=hdmi1`)}
+  catch{r={ok:false,out:'endpoint /signal belum tersedia di server'}}
+  const t=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  if(!r||!r.ok)return setSig(id,'none',`HDMI 1 · gagal mendeteksi (${(r&&r.out)||'TV tidak merespons'})`);
+  const extra=[r.source,r.resolution].filter(Boolean).join(' · ');
+  if(r.signal==='active')setSig(id,'ok',`HDMI 1 · ada sinyal${extra?' · '+extra:''} · ${t}`);
+  else if(r.signal==='none')setSig(id,'none',`HDMI 1 · tidak ada sinyal${r.current===false?' (input belum aktif)':''} · ${t}`);
+  else setSig(id,'',`HDMI 1 · status sinyal tidak bisa dibaca di TV ini · ${t}`);
+}
+async function hdmi(ids){
+  ids.forEach(id=>setSig(id,'chk','Mengalihkan ke HDMI 1…'));
+  let r;
+  try{r=await api('/api/bulk','POST',{ids,type:'key',value:HDMI_KEY})}catch{r=ids.map(()=>({ok:false}))}
+  const good=ids.filter((_,i)=>r[i]&&r[i].ok);
+  ids.forEach(id=>{if(!good.includes(id))setSig(id,'none','Gagal beralih ke HDMI 1')});
+  toast(ids.length===1?(good.length?'Dialihkan ke HDMI 1':'Gagal beralih ke HDMI 1'):`${good.length} dari ${ids.length} TV dialihkan ke HDMI 1`);
+  later(800);
+  if(good.length)setTimeout(()=>good.forEach(id=>detectSignal(id)),2500); // beri waktu TV mengunci sinyal
+}
+$('#grid').addEventListener('click',e=>{
+  const gt=e.target.closest('.gt');
+  if(gt){const sec=gt.closest('.gsec'),g=sec.dataset.g,cl=sec.classList.toggle('closed');collapsed[g]=cl;gt.setAttribute('aria-expanded',!cl);try{localStorage.setItem('otc-collapsed',JSON.stringify(collapsed))}catch{};return}
+  const ga=e.target.closest('[data-ga]');
+  if(ga){
+    const g=ga.closest('.gsec').dataset.g,ids=state.devices.filter(d=>gOf(d)===g).map(d=>d.id),k=ga.dataset.ga;
+    if(!ids.length)return toast('Belum ada TV di grup ini');
+    if(k==='select'){const all=ids.every(i=>state.sel.has(i));ids.forEach(i=>all?state.sel.delete(i):state.sel.add(i));render()}
+    else api('/api/bulk','POST',{ids,type:k}).then(r=>{toast(`${GN[g].name}: ${r.filter(x=>x.ok).length} dari ${r.length} TV berhasil`);setTimeout(()=>refresh(),800)});
+    return;
+  }
+  const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;
+  if(e.target.matches('input[type=checkbox]')){e.target.checked?state.sel.add(id):state.sel.delete(id);return render()}
+  const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+  const ab=e.target.closest('[data-a]');
+  if(a==='on'||a==='off')busy(ab,act(id,a));
+  else if(a==='remote')openRemote(id);
+  else if(a==='hdmi')busy(ab,hdmi([id]));
+  else if(a==='sig')busy(ab,detectSignal(id));
+  else busy(ab,mirror(id,'performance'));
+});
+async function mirror(id,preset){const r=await api(`/api/devices/${id}/mirror`,'POST',{preset});toast(r.ok?r.out:'Gagal memulai mirror');setTimeout(()=>refresh(),900)}
+function openRemote(id){const d=state.devices.find(x=>x.id===id);state.cur=id;$('#rName').textContent=d.name;$('#rIp').textContent=d.ip+':'+d.port;const s=state.sig[id]||{},r=$('#rSig');r.className='sig '+(s.cls||'');r.textContent=s.text||'';$('#mRem').classList.add('show')}
+$('#mRem').addEventListener('click',e=>{
+  const id=state.cur,t=e.target.closest('button');if(!t)return;
+  if(t.dataset.k){flash(t,'tap');act(id,'key',t.dataset.k,true)}
+  else if(t.dataset.a){flash(t,'tap');act(id,t.dataset.a)}
+  else if(t.dataset.p){flash(t,'tap');act(id,'launch',t.dataset.p)}
+  else if(t.dataset.h==='switch'){flash(t,'tap');hdmi([id])}
+  else if(t.dataset.h==='sig'){flash(t,'tap');detectSignal(id)}
+  else if(t.id==='sendTxt'&&$('#txt').value){act(id,'text',$('#txt').value);$('#txt').value=''}
+  else if(t.id==='rMir')mirror(id,$('#rPreset').value);
+  else if(t.id==='rStop'){api(`/api/devices/${id}/mirror`,'DELETE').then(()=>{toast('Mirror dihentikan');refresh()})}
+  else if(t.id==='rReboot'){if(confirm('Restart TV ini?'))act(id,'reboot')}
+  else if(t.id==='rDel'){if(confirm('Hapus TV dari daftar?'))api('/api/devices/'+id,'DELETE').then(()=>{state.sel.delete(id);$('#mRem').classList.remove('show');refresh(true)})}
+});
+$('#dock').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-b]')?.dataset.b;if(!b)return;
+  const ids=[...state.sel];
+  if(b==='clear'){state.sel.clear();return render()}
+  if(b==='hdmi')return hdmi(ids);
+  if(b==='sig'){ids.forEach(id=>detectSignal(id));return}
+  if(b==='mirror'){
+    if(ids.length>4&&!confirm(`Buka ${ids.length} jendela mirror sekaligus? Ini cukup berat untuk komputer.`))return;
+    for(const id of ids)await mirror(id,$('#bulkPreset').value);return;
+  }
+  const map={on:['on'],off:['off'],connect:['connect'],'vol+':['key','KEYCODE_VOLUME_UP'],'vol-':['key','KEYCODE_VOLUME_DOWN'],mute:['key','KEYCODE_VOLUME_MUTE'],home:['key','KEYCODE_HOME']}[b];
+  const r=await api('/api/bulk','POST',{ids,type:map[0],value:map[1]});
+  const ok=r.filter(x=>x.ok).length;toast(`${ok} dari ${r.length} TV berhasil`);setTimeout(()=>refresh(),800);
+});
+$('#chips').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;state.filter=f;$$('.chip').forEach(c=>c.classList.toggle('on',c.dataset.f===f));render()});
+$('#q').addEventListener('input',e=>{state.q=e.target.value;render()});
+$('#selAll').addEventListener('click',()=>{const v=visible();const all=v.every(d=>state.sel.has(d.id));v.forEach(d=>all?state.sel.delete(d.id):state.sel.add(d.id));render()});
+$('#add').addEventListener('click',()=>$('#mAdd').classList.add('show'));
+$('#saveAdd').addEventListener('click',async()=>{
+  const items=$('#bulk').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const p=l.split(',');const host=(p[1]||p[0]).trim(),name=p[1]?p[0].trim():undefined;
+    const [ip,port]=host.split(':');return{name,ip,port:port||5555,group:$('#addGroup').value}});
+  if(!items.length)return toast('Isi minimal satu alamat IP');
+  state.devices=await api('/api/devices','POST',items);$('#bulk').value='';$('#mAdd').classList.remove('show');
+  toast('Daftar TV diperbarui');refresh();
+  api('/api/bulk','POST',{ids:state.devices.map(d=>d.id),type:'connect'}).then(()=>refresh());
+});
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.dataset.close!==undefined)m.classList.remove('show')}));
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal').forEach(m=>m.classList.remove('show'))});
+/* ---- Interaksi halus: tab grup, drag & drop, spotlight, parallax ---- */
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.gf=b.dataset.g;render()});
+$('#moveGroup').addEventListener('change',e=>{if(e.target.value)moveGroup([...state.sel],e.target.value);e.target.value=''});
+const grid=$('#grid');
+grid.addEventListener('animationend',e=>{if(e.target.classList&&e.target.classList.contains('card'))e.target.classList.remove('in','pop')});
+grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+grid.addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;e.dataTransfer.setData('text/plain',c.dataset.id);e.dataTransfer.effectAllowed='move';c.classList.add('drag')});
+grid.addEventListener('dragend',e=>{e.target.classList&&e.target.classList.remove('drag');$$('.gsec.over').forEach(x=>x.classList.remove('over'))});
+grid.addEventListener('dragover',e=>{const s=e.target.closest('.gsec');if(!s)return;e.preventDefault();$$('.gsec.over').forEach(x=>x!==s&&x.classList.remove('over'));s.classList.add('over')});
+grid.addEventListener('drop',e=>{const s=e.target.closest('.gsec');if(!s)return;e.preventDefault();s.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)moveGroup(state.sel.has(id)&&state.sel.size>1?[...state.sel]:[id],s.dataset.g)});
+addEventListener('resize',movePill);
+if(document.fonts)document.fonts.ready.then(movePill);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('pointermove',e=>{$('#sky').style.transform=`translate(${(e.clientX/innerWidth-.5)*-16}px,${(e.clientY/innerHeight-.5)*-16}px) scale(1.04)`});
+
+refresh(true);setInterval(()=>refresh(),6000);
+
+/* ---- Menu klik kanan (dengan submenu) ---- */
+(()=>{
+  const ctx=$('#ctx');
+  const hide=()=>ctx.classList.remove('show');
+  async function runMany(ids,type,value,quiet){
+    if(ids.length===1)return act(ids[0],type,value,quiet);
+    let r;try{r=await api('/api/bulk','POST',{ids,type,value})}catch{return toast('Server tidak terhubung')}
+    const ok=r.filter(x=>x.ok).length;
+    if(!(quiet&&ok===r.length))toast(`${ok} dari ${r.length} TV berhasil`);
+    later(800);
+  }
+  async function mirrorMany(ids,preset){
+    if(ids.length>4&&!confirm(`Buka ${ids.length} jendela mirror sekaligus? Ini cukup berat untuk komputer.`))return;
+    for(const id of ids)await mirror(id,preset);
+  }
+  async function stopMirror(ids){
+    await Promise.all(ids.map(id=>api(`/api/devices/${id}/mirror`,'DELETE')));
+    toast('Mirror dihentikan');setTimeout(()=>refresh(),500);
+  }
+  function cardItems(id){
+    const multi=state.sel.has(id)&&state.sel.size>1,ids=multi?[...state.sel]:[id];
+    const d=state.devices.find(x=>x.id===id);
+    const key=(t,i,k)=>({t,i,keep:1,fn:()=>runMany(ids,'key',k,true)});
+    const app=(t,pkg)=>({t,i:'▢',keep:1,fn:()=>runMany(ids,'launch',pkg)});
+    const items=[
+      {t:'Nyalakan TV',keep:1,i:'⏻',cls:'tvon',fn:()=>runMany(ids,'on')},
+      {t:'Matikan TV',keep:1,i:'⏼',cls:'tvoff',fn:()=>runMany(ids,'off')},
+      {t:'Pindah ke HDMI 1',keep:1,i:'⎆',fn:()=>hdmi(ids)},
+      {t:'Deteksi sinyal HDMI 1',keep:1,i:'◎',fn:()=>ids.forEach(i=>detectSignal(i))},'-'
+    ];
+    if(!multi)items.push({t:'Buka remote lengkap',i:'🎮',fn:()=>openRemote(id)});
+    items.push(
+      {t:'Navigasi',i:'✥',sub:[
+        key('Atas','▲','KEYCODE_DPAD_UP'),key('Bawah','▼','KEYCODE_DPAD_DOWN'),key('Kiri','◀','KEYCODE_DPAD_LEFT'),key('Kanan','▶','KEYCODE_DPAD_RIGHT'),
+        key('OK','●','KEYCODE_DPAD_CENTER'),'-',key('Kembali','↩','KEYCODE_BACK'),key('Home','⌂','KEYCODE_HOME'),key('Menu','≡','KEYCODE_MENU'),key('Setelan','⚙','KEYCODE_SETTINGS')]},
+      {t:'Volume',i:'🔊',sub:[key('Volume +','+','KEYCODE_VOLUME_UP'),key('Volume −','−','KEYCODE_VOLUME_DOWN'),key('Bisukan','∅','KEYCODE_VOLUME_MUTE')]},
+      {t:'Media',i:'▶',sub:[key('Putar / Jeda','⏯','KEYCODE_MEDIA_PLAY_PAUSE'),key('Mundur','⏪','KEYCODE_MEDIA_REWIND'),key('Maju','⏩','KEYCODE_MEDIA_FAST_FORWARD')]},
+      {t:'Aplikasi',i:'▦',sub:[app('YouTube TV','com.google.android.youtube.tv'),app('YouTube','com.google.android.youtube'),app('Netflix','com.netflix.ninja'),app('Play Store','com.android.vending')]},
+      {t:'Mirror layar',i:'▣',sub:[
+        {t:'Performa',i:'▣',fn:()=>mirrorMany(ids,'performance')},{t:'Super ringan',i:'▣',fn:()=>mirrorMany(ids,'ultralight')},
+        {t:'Seimbang',i:'▣',fn:()=>mirrorMany(ids,'balanced')},{t:'Kualitas',i:'▣',fn:()=>mirrorMany(ids,'quality')},'-',
+        {t:'Hentikan mirror',i:'□',fn:()=>stopMirror(ids)}]},
+      '-',
+      {t:'Hubungkan ulang',i:'⟳',fn:()=>runMany(ids,'connect')},
+      {t:state.sel.has(id)?'Batalkan pilihan':'Pilih TV ini',i:'✓',fn:()=>{state.sel.has(id)?state.sel.delete(id):state.sel.add(id);render()}},
+      {t:'Pindah ke grup',i:'⇄',sub:GROUPS.map(g=>({t:g.name,i:(!multi&&gOf(d)===g.id)?'✓':'●',fn:()=>moveGroup(ids,g.id)}))},
+      {t:'Lainnya',i:'⋯',sub:[
+        {t:multi?`Restart ${ids.length} TV`:'Restart TV',i:'↻',cls:'bad',fn:()=>{if(confirm(multi?`Restart ${ids.length} TV?`:'Restart TV ini?'))runMany(ids,'reboot')}},
+        ...(multi?[]:[{t:'Hapus dari daftar',i:'✕',cls:'bad',fn:()=>{if(confirm('Hapus TV dari daftar?'))api('/api/devices/'+id,'DELETE').then(()=>{state.sel.delete(id);refresh(true)})}}])]}
+    );
+    return{head:multi?`${ids.length} TV terpilih`:`${d.name} · ${d.ip}`,items};
+  }
+  function pageItems(){
+    const ids=[...state.sel];
+    const items=[{t:'Tambah TV',i:'+',fn:()=>$('#mAdd').classList.add('show')},
+      {t:'Pilih semua TV',i:'✓',fn:()=>{state.devices.forEach(d=>state.sel.add(d.id));render()}},
+      {t:'Batalkan semua pilihan',i:'○',fn:()=>{state.sel.clear();render()}},
+      {t:'Segarkan status',i:'⟳',fn:()=>{refresh(true);toast('Status diperbarui')}}];
+    if(ids.length)items.push('-',{t:`Nyalakan ${ids.length} TV terpilih`,keep:1,i:'⏻',cls:'tvon',fn:()=>runMany(ids,'on')},{t:`Matikan ${ids.length} TV terpilih`,keep:1,i:'⏼',cls:'tvoff',fn:()=>runMany(ids,'off')});
+    return{head:'Menu',items};
+  }
+  const btn=(it,n)=>`<button role="menuitem" class="${it.cls||''}" data-n="${n}"><i>${it.i||''}</i>${it.t}</button>`;
+  function show(x,y,{head,items}){
+    ctx.innerHTML=`<div class="ch"><span>${esc(head)}</span><button class="cx" aria-label="Tutup menu">✕</button></div>`+items.map((it,n)=>
+      it==='-'?'<hr>':it.sub?`<div class="sw"><button role="menuitem" aria-haspopup="true" class="hs" data-n="${n}"><i>${it.i||''}</i>${it.t}<b>›</b></button><div class="sm" role="menu">${it.sub.map((s,m)=>s==='-'?'<hr>':btn(s,n+'.'+m)).join('')}</div></div>`:btn(it,n)).join('');
+    ctx._items=items;ctx.classList.add('show');
+    const w=ctx.offsetWidth,h=ctx.offsetHeight;
+    const L=Math.max(8,Math.min(x,innerWidth-w-8)),T=Math.max(8,Math.min(y,innerHeight-h-8));
+    ctx.style.left=L+'px';ctx.style.top=T+'px';
+    ctx.style.transformOrigin=(L<x?'right':'left')+' '+(T<y?'bottom':'top');
+    ctx.querySelector('button[data-n]')?.focus({preventScroll:true});
+  }
+  function place(sw){ // jaga submenu tetap di dalam layar
+    const sm=sw.querySelector('.sm');sw.classList.remove('flip');sm.style.top='';
+    let r=sm.getBoundingClientRect();
+    if(r.right>innerWidth-8){sw.classList.add('flip');r=sm.getBoundingClientRect()}
+    if(r.bottom>innerHeight-8)sm.style.top=(-7-(r.bottom-innerHeight+8))+'px';
+  }
+  document.addEventListener('contextmenu',e=>{
+    if(e.target.closest('#ctx')){e.preventDefault();return}
+    if(e.target.closest('.modal,input,textarea,select,.dock'))return;
+    e.preventDefault();
+    const c=e.target.closest('.card');
+    show(e.clientX,e.clientY,c?cardItems(c.dataset.id):pageItems());
+  });
+  ctx.addEventListener('mouseover',e=>{const sw=e.target.closest('.sw');if(sw)place(sw)});
+  ctx.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('cx')){hide();return}
+    if(b.classList.contains('hs')){ // buka/tutup submenu (sentuh & keyboard)
+      const sw=b.parentElement,was=sw.classList.contains('open');
+      ctx.querySelectorAll('.sw.open').forEach(o=>o.classList.remove('open'));
+      if(!was){sw.classList.add('open');place(sw);sw.querySelector('.sm button')?.focus()}
+      return;
+    }
+    const [n,m]=b.dataset.n.split('.');
+    const it=m===undefined?ctx._items[n]:ctx._items[n].sub[m];
+    if(!it||!it.fn)return;
+    if(it.keep)flash(b,'fire');else hide(); // tombol kontrol: menu tetap terbuka
+    it.fn();
+  });
+  ctx.addEventListener('keydown',e=>{
+    const a=document.activeElement;if(!a||a.tagName!=='BUTTON')return;
+    const box=a.closest('.sm')||ctx;
+    const list=[...box.querySelectorAll(':scope > button, :scope > .sw > button')];
+    const i=list.indexOf(a);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();list[(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus()}
+    else if(e.key==='ArrowRight'&&a.classList.contains('hs')){e.preventDefault();a.click()}
+    else if(e.key==='ArrowLeft'&&a.closest('.sm')){e.preventDefault();const sw=a.closest('.sw');sw.classList.remove('open');sw.querySelector('.hs').focus()}
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('#ctx'))hide()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+  addEventListener('scroll',e=>{if(!ctx.contains(e.target))hide()},true);addEventListener('resize',hide);addEventListener('blur',hide);
+})();
+
+/* ---- Kehalusan tambahan: ripple tombol & kunci scroll saat modal ---- */
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest&&e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect();
+  b.style.setProperty('--rx',(e.clientX-r.left)+'px');b.style.setProperty('--ry',(e.clientY-r.top)+'px');
+  b.classList.add('rip');setTimeout(()=>b.classList.remove('rip'),80);
+},{passive:true});
+{const mo=new MutationObserver(()=>document.documentElement.classList.toggle('lock',!!document.querySelector('.modal.show')));
+ $$('.modal').forEach(m=>mo.observe(m,{attributes:true,attributeFilter:['class']}))}
+requestAnimationFrame(()=>movePill(true));
+
+/* ---- Langit: bintang berkelip + bintang jatuh ---- */
+(()=>{
+  const c=$('#sky'),x=c.getContext('2d');let W,H,stars=[],shoots=[],dpr=Math.min(devicePixelRatio||1,2);
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    stars=Array.from({length:Math.round(W*H/5500)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*.02+.004,v:Math.random()*.08+.01,h:Math.random()<.2?'255,233,184':Math.random()<.4?'150,200,255':'255,255,255'}))}
+  function spawn(){const a=Math.PI*(.18+Math.random()*.14);const sp=9+Math.random()*7;
+    shoots.push({x:Math.random()*W*1.1,y:-20+Math.random()*H*.35,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,len:90+Math.random()*120,life:1})}
+  let next=60;
+  function frame(){
+    x.clearRect(0,0,W,H);
+    for(const s of stars){s.p+=s.s;s.y+=s.v;if(s.y>H){s.y=0;s.x=Math.random()*W}
+      x.globalAlpha=.35+.65*Math.abs(Math.sin(s.p));x.fillStyle=`rgb(${s.h})`;x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}
+    x.globalAlpha=1;
+    if(!reduce&&--next<=0){spawn();if(Math.random()<.3)spawn();next=80+Math.random()*180}
+    for(let i=shoots.length-1;i>=0;i--){const m=shoots[i];m.x+=m.vx;m.y+=m.vy;m.life-=.011;
+      const n=Math.hypot(m.vx,m.vy),tx=m.x-m.vx/n*m.len,ty=m.y-m.vy/n*m.len;
+      const g=x.createLinearGradient(m.x,m.y,tx,ty);g.addColorStop(0,`rgba(255,255,255,${m.life})`);g.addColorStop(.3,`rgba(120,210,255,${m.life*.6})`);g.addColorStop(1,'rgba(120,210,255,0)');
+      x.strokeStyle=g;x.lineWidth=2;x.lineCap='round';x.beginPath();x.moveTo(m.x,m.y);x.lineTo(tx,ty);x.stroke();
+      x.fillStyle=`rgba(255,255,255,${m.life})`;x.shadowBlur=14;x.shadowColor='#8fe3ff';x.beginPath();x.arc(m.x,m.y,2,0,6.283);x.fill();x.shadowBlur=0;
+      if(m.life<=0||m.x>W+200||m.y>H+200)shoots.splice(i,1)}
+    requestAnimationFrame(frame)}
+  size();addEventListener('resize',size);frame();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "1yf3qld",
+    "name": "PS 4 REGULAR 1",
+    "ip": "192.168.110.51",
+    "port": 5555,
+    "group": "regular"
+  },
+  {
+    "id": "zhkvi69",
+    "name": "PS REG 2",
+    "ip": "192.168.110.52",
+    "port": 5555,
+    "group": "regular"
+  },
+  {
+    "id": "5ugwhdv",
+    "name": "PS 5 REG 3",
+    "ip": "192.168.110.53",
+    "port": 5555,
+    "group": "regular"
+  },
+  {
+    "id": "4j7a5cv",
+    "name": "PS 5 REG 4",
+    "ip": "192.168.110.54",
+    "port": 5555,
+    "group": "regular"
+  },
+  {
+    "id": "t8ys4pe",
+    "name": "PS 5 REG 5",
+    "ip": "192.168.110.55",
+    "port": 5555,
+    "group": "regular"
+  },
+  {
+    "id": "rmjw3ky",
+    "name": "PS 5 REG 6",
+    "ip": "192.168.110.56",
+    "port": 5555,
+    "group": "regular"
+  },
+  {
+    "id": "ccp3ax1",
+    "name": "PS 4 REG +1",
+    "ip": "192.168.110.57",
+    "port": 5555,
+    "group": "regularplus"
+  },
+  {
+    "id": "wyedv32",
+    "name": "PS 4 REG +2",
+    "ip": "192.168.110.58",
+    "port": 5555,
+    "group": "regularplus"
+  },
+  {
+    "id": "z3ohu47",
+    "name": "PS 5 REG +3",
+    "ip": "192.168.110.59",
+    "port": 5555,
+    "group": "regularplus"
+  },
+  {
+    "id": "54879dt",
+    "name": "PS 5 REG +4",
+    "ip": "192.168.110.60",
+    "port": 5555,
+    "group": "regularplus"
+  },
+  {
+    "id": "x80jecm",
+    "name": "PS 5 REG +5",
+    "ip": "192.168.110.61",
+    "port": 5555,
+    "group": "regularplus"
+  },
+  {
+    "id": "izosm0o",
+    "name": "PS 5 REG +6",
+    "ip": "192.168.110.62",
+    "port": 5555,
+    "group": "regularplus"
+  },
+  {
+    "id": "6hp7gy4",
+    "name": "PS 5 VVIP 1",
+    "ip": "192.168.110.66",
+    "port": 5555,
+    "group": "vvip"
+  },
+  {
+    "id": "kea5agy",
+    "name": "PS 5 VVIP 2",
+    "ip": "192.168.110.64",
+    "port": 5555,
+    "group": "vvip"
+  },
+  {
+    "id": "le4wijb",
+    "name": "PS 5 VVIP 3",
+    "ip": "192.168.110.65",
+    "port": 5555,
+    "group": "vvip"
+  }
+]
